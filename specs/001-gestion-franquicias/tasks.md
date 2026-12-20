@@ -90,20 +90,20 @@ description: "Task list template for feature implementation"
 
 ### Pruebas (unitarias y de controller)
 
-- [ ] T024 [P] [CU-02] Crear `src/test/java/com/franquicias/infrastructure/controller/BranchControllerTest.java` con `WebTestClient`: alta de sucursal (`201`), franquicia inexistente (`404`) y nombre vacío (`400`)
-- [ ] T025 [P] [CU-08] Ampliar `src/test/java/com/franquicias/infrastructure/controller/BranchControllerTest.java` con `PATCH /api/v1/branches/{branchId}` exitoso (`200`) e inexistente (`404`)
-- [ ] T026 [P] [CU-02] Crear `src/test/java/com/franquicias/application/usecase/AddBranchUseCaseTest.java` con Mockito y StepVerifier: éxito, franquicia inexistente y nombre inválido
-- [ ] T027 [P] [CU-08] Crear `src/test/java/com/franquicias/application/usecase/UpdateBranchNameUseCaseTest.java` con Mockito y StepVerifier: éxito y sucursal inexistente
+- [X] T024 [P] [CU-02] Crear `src/test/java/com/franquicias/infrastructure/controller/BranchControllerTest.java` con `WebTestClient`: alta de sucursal (`201`), franquicia inexistente (`404`) y nombre vacío (`400`)
+- [X] T025 [P] [CU-08] Ampliar `src/test/java/com/franquicias/infrastructure/controller/BranchControllerTest.java` con `PATCH /api/v1/branches/{branchId}` exitoso (`200`) e inexistente (`404`)
+- [X] T026 [P] [CU-02] Crear `src/test/java/com/franquicias/application/usecase/AddBranchUseCaseTest.java` con Mockito y StepVerifier: éxito, franquicia inexistente y nombre inválido
+- [X] T027 [P] [CU-08] Crear `src/test/java/com/franquicias/application/usecase/UpdateBranchNameUseCaseTest.java` con Mockito y StepVerifier: éxito y sucursal inexistente
 
 ### Implementación
 
-- [ ] T028 [P] [CU-02] Crear `BranchResponse` en `src/main/java/com/franquicias/infrastructure/dto/response/BranchResponse.java` con `id`, `name` y `franchiseId` según `data-model.md` (`Branch.franchiseId`)
-- [ ] T029 [CU-02] Crear `BranchDocument` en `src/main/java/com/franquicias/infrastructure/persistence/document/BranchDocument.java` para la colección `branches`, con `Branch.name` y `Branch.franchiseId` según `data-model.md`
-- [ ] T030 [CU-02] Implementar `BranchRepositoryAdapter` en `src/main/java/com/franquicias/infrastructure/persistence/adapter/BranchRepositoryAdapter.java` con `save`, `findById` y `findByFranchiseId` reactivos
-- [ ] T031 [CU-02] Implementar `AddBranchUseCase` en `src/main/java/com/franquicias/application/usecase/AddBranchUseCase.java`, verificando la franquicia con `FranchiseRepository` y lanzando `ResourceNotFoundException` si falta
-- [ ] T032 [CU-08] Implementar `UpdateBranchNameUseCase` en `src/main/java/com/franquicias/application/usecase/UpdateBranchNameUseCase.java`, lanzando `ResourceNotFoundException` si no existe
-- [ ] T033 [CU-02] Agregar el endpoint `POST /api/v1/franchises/{franchiseId}/branches` a `src/main/java/com/franquicias/infrastructure/controller/BranchController.java`
-- [ ] T034 [CU-08] Agregar el endpoint `PATCH /api/v1/branches/{branchId}` a `src/main/java/com/franquicias/infrastructure/controller/BranchController.java`
+- [X] T028 [P] [CU-02] Crear `BranchResponse` en `src/main/java/com/franquicias/infrastructure/dto/response/BranchResponse.java` con `id`, `name` y `franchiseId` según `data-model.md` (`Branch.franchiseId`)
+- [X] T029 [CU-02] Crear `BranchDocument` en `src/main/java/com/franquicias/infrastructure/persistence/document/BranchDocument.java` para la colección `branches`, con `Branch.name` y `Branch.franchiseId` según `data-model.md`
+- [X] T030 [CU-02] Implementar `BranchRepositoryAdapter` en `src/main/java/com/franquicias/infrastructure/persistence/adapter/BranchRepositoryAdapter.java` con `save`, `findById` y `findByFranchiseId` reactivos
+- [X] T031 [CU-02] Implementar `AddBranchUseCase` en `src/main/java/com/franquicias/application/usecase/AddBranchUseCase.java`, verificando la franquicia con `FranchiseRepository` y lanzando `ResourceNotFoundException` si falta
+- [X] T032 [CU-08] Implementar `UpdateBranchNameUseCase` en `src/main/java/com/franquicias/application/usecase/UpdateBranchNameUseCase.java`, lanzando `ResourceNotFoundException` si no existe
+- [X] T033 [CU-02] Agregar el endpoint `POST /api/v1/franchises/{franchiseId}/branches` a `src/main/java/com/franquicias/infrastructure/controller/BranchController.java`
+- [X] T034 [CU-08] Agregar el endpoint `PATCH /api/v1/branches/{branchId}` a `src/main/java/com/franquicias/infrastructure/controller/BranchController.java`
 
 **Checkpoint**: CU-02 y CU-08 funcionan con la base de la fase 1.
 
