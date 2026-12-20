@@ -60,21 +60,21 @@ description: "Task list template for feature implementation"
 
 ### Pruebas (unitarias y de controller)
 
-- [ ] T012 [P] [CU-01] Crear `src/test/java/com/franquicias/infrastructure/controller/FranchiseControllerTest.java` con `WebTestClient`: `POST /api/v1/franchises` exitoso (`201`) y nombre vacío (`400`)
-- [ ] T013 [P] [CU-07] Ampliar `src/test/java/com/franquicias/infrastructure/controller/FranchiseControllerTest.java` con `PATCH /api/v1/franchises/{franchiseId}` exitoso (`200`) e inexistente (`404`)
-- [ ] T014 [P] [CU-01] Crear `src/test/java/com/franquicias/application/usecase/CreateFranchiseUseCaseTest.java` con Mockito y StepVerifier: éxito y nombre inválido
-- [ ] T015 [P] [CU-07] Crear `src/test/java/com/franquicias/application/usecase/UpdateFranchiseNameUseCaseTest.java` con Mockito y StepVerifier: éxito y franquicia inexistente
+- [X] T012 [P] [CU-01] Crear `src/test/java/com/franquicias/infrastructure/controller/FranchiseControllerTest.java` con `WebTestClient`: `POST /api/v1/franchises` exitoso (`201`) y nombre vacío (`400`)
+- [X] T013 [P] [CU-07] Ampliar `src/test/java/com/franquicias/infrastructure/controller/FranchiseControllerTest.java` con `PATCH /api/v1/franchises/{franchiseId}` exitoso (`200`) e inexistente (`404`)
+- [X] T014 [P] [CU-01] Crear `src/test/java/com/franquicias/application/usecase/CreateFranchiseUseCaseTest.java` con Mockito y StepVerifier: éxito y nombre inválido
+- [X] T015 [P] [CU-07] Crear `src/test/java/com/franquicias/application/usecase/UpdateFranchiseNameUseCaseTest.java` con Mockito y StepVerifier: éxito y franquicia inexistente
 
 ### Implementación
 
-- [ ] T016 [P] [CU-01] Crear `NameRequest` en `src/main/java/com/franquicias/infrastructure/dto/request/NameRequest.java` con `@NotBlank` para `Franchise.name` según `data-model.md`
-- [ ] T017 [P] [CU-01] Crear `FranchiseResponse` en `src/main/java/com/franquicias/infrastructure/dto/response/FranchiseResponse.java` con `id` y `name`
-- [ ] T018 [CU-01] Crear `FranchiseDocument` en `src/main/java/com/franquicias/infrastructure/persistence/document/FranchiseDocument.java` para la colección `franchises`, con `Franchise.name` según `data-model.md`
-- [ ] T019 [CU-01] Implementar `FranchiseRepositoryAdapter` en `src/main/java/com/franquicias/infrastructure/persistence/adapter/FranchiseRepositoryAdapter.java` con `save` y `findById` reactivos
-- [ ] T020 [CU-01] Implementar `CreateFranchiseUseCase` en `src/main/java/com/franquicias/application/usecase/CreateFranchiseUseCase.java` devolviendo `Mono<Franchise>`
-- [ ] T021 [CU-07] Implementar `UpdateFranchiseNameUseCase` en `src/main/java/com/franquicias/application/usecase/UpdateFranchiseNameUseCase.java`, lanzando `ResourceNotFoundException` si no existe
-- [ ] T022 [CU-01] Agregar el endpoint `POST /api/v1/franchises` a `src/main/java/com/franquicias/infrastructure/controller/FranchiseController.java` con `@Valid` y respuesta `201`
-- [ ] T023 [CU-07] Agregar el endpoint `PATCH /api/v1/franchises/{franchiseId}` a `src/main/java/com/franquicias/infrastructure/controller/FranchiseController.java` con `@Valid` y respuesta `200`
+- [X] T016 [P] [CU-01] Crear `NameRequest` en `src/main/java/com/franquicias/infrastructure/dto/request/NameRequest.java` con `@NotBlank` para `Franchise.name` según `data-model.md`
+- [X] T017 [P] [CU-01] Crear `FranchiseResponse` en `src/main/java/com/franquicias/infrastructure/dto/response/FranchiseResponse.java` con `id` y `name`
+- [X] T018 [CU-01] Crear `FranchiseDocument` en `src/main/java/com/franquicias/infrastructure/persistence/document/FranchiseDocument.java` para la colección `franchises`, con `Franchise.name` según `data-model.md`
+- [X] T019 [CU-01] Implementar `FranchiseRepositoryAdapter` en `src/main/java/com/franquicias/infrastructure/persistence/adapter/FranchiseRepositoryAdapter.java` con `save` y `findById` reactivos
+- [X] T020 [CU-01] Implementar `CreateFranchiseUseCase` en `src/main/java/com/franquicias/application/usecase/CreateFranchiseUseCase.java` devolviendo `Mono<Franchise>`
+- [X] T021 [CU-07] Implementar `UpdateFranchiseNameUseCase` en `src/main/java/com/franquicias/application/usecase/UpdateFranchiseNameUseCase.java`, lanzando `ResourceNotFoundException` si no existe
+- [X] T022 [CU-01] Agregar el endpoint `POST /api/v1/franchises` a `src/main/java/com/franquicias/infrastructure/controller/FranchiseController.java` con `@Valid` y respuesta `201`
+- [X] T023 [CU-07] Agregar el endpoint `PATCH /api/v1/franchises/{franchiseId}` a `src/main/java/com/franquicias/infrastructure/controller/FranchiseController.java` con `@Valid` y respuesta `200`
 
 **Checkpoint**: CU-01 y CU-07 funcionan de forma independiente.
 
