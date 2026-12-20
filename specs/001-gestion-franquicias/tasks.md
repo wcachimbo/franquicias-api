@@ -3,48 +3,48 @@
 description: "Task list template for feature implementation"
 ---
 
-# Tasks: Gestión de franquicias, sucursales y productos
+# Tasks: GestiÃ³n de franquicias, sucursales y productos
 
 **Input**: Design documents from `/specs/001-gestion-franquicias/`
 
 **Prerequisites**: plan.md (required), spec.md (required), research.md, data-model.md, contracts/
 
-**Tests**: Incluidas a petición. Cada fase de caso de uso incluye sus pruebas unitarias y de controller junto con el código; no se agrupan al final.
+**Tests**: Incluidas a peticiÃ³n. Cada fase de caso de uso incluye sus pruebas unitarias y de controller junto con el cÃ³digo; no se agrupan al final.
 
-**Organization**: Las fases siguen el orden solicitado: base, CU-01/07, CU-02/08, CU-03/04/09, CU-05, CU-06, Docker y documentación.
+**Organization**: Las fases siguen el orden solicitado: base, CU-01/07, CU-02/08, CU-03/04/09, CU-05, CU-06, Docker y documentaciÃ³n.
 
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: se puede ejecutar en paralelo (archivos distintos, sin depender de tareas incompletas)
-- **[Story]**: etiqueta de trazabilidad. El spec define casos de uso `CU-01`…`CU-09` en lugar de historias `US`, por lo que se usan etiquetas `[CU-01]`…`[CU-09]`.
-- Las fases sin caso de uso (base, Docker, documentación) no llevan etiqueta de story.
-- Incluir rutas de archivo exactas en cada descripción.
+- **[Story]**: etiqueta de trazabilidad. El spec define casos de uso `CU-01`â€¦`CU-09` en lugar de historias `US`, por lo que se usan etiquetas `[CU-01]`â€¦`[CU-09]`.
+- Las fases sin caso de uso (base, Docker, documentaciÃ³n) no llevan etiqueta de story.
+- Incluir rutas de archivo exactas en cada descripciÃ³n.
 
 ## Path Conventions
 
-- **Proyecto único**: `pom.xml` en la raíz; código en `src/main/java/com/franquicias/`; pruebas en `src/test/java/com/franquicias/`.
+- **Proyecto Ãºnico**: `pom.xml` en la raÃ­z; cÃ³digo en `src/main/java/com/franquicias/`; pruebas en `src/test/java/com/franquicias/`.
 - **Recursos**: `src/main/resources/application.yml`.
-- **Artefactos de contenedor**: `Dockerfile`, `docker-compose.yml`, `.dockerignore` en la raíz.
+- **Artefactos de contenedor**: `Dockerfile`, `docker-compose.yml`, `.dockerignore` en la raÃ­z.
 
 ---
 
 ## Phase 1: Base del proyecto (Setup + Foundational)
 
-**Purpose**: Inicializar el proyecto Maven, la estructura hexagonal, la configuración por entorno, los modelos y puertos compartidos, las excepciones de dominio y el manejo global de errores.
+**Purpose**: Inicializar el proyecto Maven, la estructura hexagonal, la configuraciÃ³n por entorno, los modelos y puertos compartidos, las excepciones de dominio y el manejo global de errores.
 
-**⚠️ CRITICAL**: Ninguna fase de caso de uso puede comenzar hasta completar esta fase.
+**âš ï¸ CRITICAL**: Ninguna fase de caso de uso puede comenzar hasta completar esta fase.
 
 - [X] T001 [P] Crear `pom.xml` con Java 21, Spring Boot 3.x, WebFlux, Spring Data Reactive MongoDB, Bean Validation, springdoc-openapi webflux UI, JUnit 5, Mockito, Reactor Test y WebFlux Test
 - [X] T002 [P] Crear la clase principal `src/main/java/com/franquicias/FranquiciasApplication.java`
 - [X] T003 [P] Crear la estructura de paquetes bajo `src/main/java/com/franquicias/` (`domain/model`, `domain/port`, `domain/exception`, `application/usecase`, `infrastructure/controller`, `infrastructure/dto/request`, `infrastructure/dto/response`, `infrastructure/persistence/document`, `infrastructure/persistence/adapter`, `infrastructure/exception`, `infrastructure/config`) y bajo `src/test/java/com/franquicias/` (`application/usecase`, `infrastructure/controller`, `domain/model`, `infrastructure/exception`)
-- [X] T004 [P] Configurar `src/main/resources/application.yml` con `SERVER_PORT` (default `8080`), `SPRING_DATA_MONGODB_URI` (default `mongodb://localhost:27017/franquicias`) y las rutas de springdoc, según `research.md`
-- [X] T005 [P] Crear el modelo `Franchise` en `src/main/java/com/franquicias/domain/model/Franchise.java` con `id` y `name` según `data-model.md` (`Franchise.name`); sin importaciones de Spring
-- [X] T006 [P] Crear el modelo `Branch` en `src/main/java/com/franquicias/domain/model/Branch.java` con `id`, `name` y `franchiseId` según `data-model.md` (`Branch.name`, `Branch.franchiseId`)
-- [X] T007 [P] Crear el modelo `Product` en `src/main/java/com/franquicias/domain/model/Product.java` con `id`, `name`, `stock` y `branchId` según `data-model.md` (`Product.name`, `Product.stock`, `Product.branchId`)
+- [X] T004 [P] Configurar `src/main/resources/application.yml` con `SERVER_PORT` (default `8080`), `SPRING_DATA_MONGODB_URI` (default `mongodb://localhost:27017/franquicias`) y las rutas de springdoc, segÃºn `research.md`
+- [X] T005 [P] Crear el modelo `Franchise` en `src/main/java/com/franquicias/domain/model/Franchise.java` con `id` y `name` segÃºn `data-model.md` (`Franchise.name`); sin importaciones de Spring
+- [X] T006 [P] Crear el modelo `Branch` en `src/main/java/com/franquicias/domain/model/Branch.java` con `id`, `name` y `franchiseId` segÃºn `data-model.md` (`Branch.name`, `Branch.franchiseId`)
+- [X] T007 [P] Crear el modelo `Product` en `src/main/java/com/franquicias/domain/model/Product.java` con `id`, `name`, `stock` y `branchId` segÃºn `data-model.md` (`Product.name`, `Product.stock`, `Product.branchId`)
 - [X] T008 [P] Crear los puertos `FranchiseRepository`, `BranchRepository` y `ProductRepository` en `src/main/java/com/franquicias/domain/port/` con firmas `Mono`/`Flux`, sin dependencias de Spring
 - [X] T009 [P] Crear las excepciones de dominio `ResourceNotFoundException` y `BusinessConflictException` en `src/main/java/com/franquicias/domain/exception/`
-- [X] T010 Crear `ErrorResponse` en `src/main/java/com/franquicias/infrastructure/exception/ErrorResponse.java` y `GlobalExceptionHandler` con `@RestControllerAdvice` en `src/main/java/com/franquicias/infrastructure/exception/GlobalExceptionHandler.java`, mapeando `400`/`404`/`409`/`500` sin exponer trazas, según `contracts/api-v1.md`
-- [X] T011 [P] Crear `src/test/java/com/franquicias/domain/model/DomainModelTest.java` verificando que se rechazan nombres vacíos y stock negativo en los modelos de `data-model.md` (`Franchise.name`, `Branch.name`, `Product.name`, `Product.stock`)
+- [X] T010 Crear `ErrorResponse` en `src/main/java/com/franquicias/infrastructure/exception/ErrorResponse.java` y `GlobalExceptionHandler` con `@RestControllerAdvice` en `src/main/java/com/franquicias/infrastructure/exception/GlobalExceptionHandler.java`, mapeando `400`/`404`/`409`/`500` sin exponer trazas, segÃºn `contracts/api-v1.md`
+- [X] T011 [P] Crear `src/test/java/com/franquicias/domain/model/DomainModelTest.java` verificando que se rechazan nombres vacÃ­os y stock negativo en los modelos de `data-model.md` (`Franchise.name`, `Branch.name`, `Product.name`, `Product.stock`)
 
 **Checkpoint**: Base lista; las fases de casos de uso pueden comenzar.
 
@@ -60,16 +60,16 @@ description: "Task list template for feature implementation"
 
 ### Pruebas (unitarias y de controller)
 
-- [X] T012 [P] [CU-01] Crear `src/test/java/com/franquicias/infrastructure/controller/FranchiseControllerTest.java` con `WebTestClient`: `POST /api/v1/franchises` exitoso (`201`) y nombre vacío (`400`)
+- [X] T012 [P] [CU-01] Crear `src/test/java/com/franquicias/infrastructure/controller/FranchiseControllerTest.java` con `WebTestClient`: `POST /api/v1/franchises` exitoso (`201`) y nombre vacÃ­o (`400`)
 - [X] T013 [P] [CU-07] Ampliar `src/test/java/com/franquicias/infrastructure/controller/FranchiseControllerTest.java` con `PATCH /api/v1/franchises/{franchiseId}` exitoso (`200`) e inexistente (`404`)
-- [X] T014 [P] [CU-01] Crear `src/test/java/com/franquicias/application/usecase/CreateFranchiseUseCaseTest.java` con Mockito y StepVerifier: éxito y nombre inválido
-- [X] T015 [P] [CU-07] Crear `src/test/java/com/franquicias/application/usecase/UpdateFranchiseNameUseCaseTest.java` con Mockito y StepVerifier: éxito y franquicia inexistente
+- [X] T014 [P] [CU-01] Crear `src/test/java/com/franquicias/application/usecase/CreateFranchiseUseCaseTest.java` con Mockito y StepVerifier: Ã©xito y nombre invÃ¡lido
+- [X] T015 [P] [CU-07] Crear `src/test/java/com/franquicias/application/usecase/UpdateFranchiseNameUseCaseTest.java` con Mockito y StepVerifier: Ã©xito y franquicia inexistente
 
-### Implementación
+### ImplementaciÃ³n
 
-- [X] T016 [P] [CU-01] Crear `NameRequest` en `src/main/java/com/franquicias/infrastructure/dto/request/NameRequest.java` con `@NotBlank` para `Franchise.name` según `data-model.md`
+- [X] T016 [P] [CU-01] Crear `NameRequest` en `src/main/java/com/franquicias/infrastructure/dto/request/NameRequest.java` con `@NotBlank` para `Franchise.name` segÃºn `data-model.md`
 - [X] T017 [P] [CU-01] Crear `FranchiseResponse` en `src/main/java/com/franquicias/infrastructure/dto/response/FranchiseResponse.java` con `id` y `name`
-- [X] T018 [CU-01] Crear `FranchiseDocument` en `src/main/java/com/franquicias/infrastructure/persistence/document/FranchiseDocument.java` para la colección `franchises`, con `Franchise.name` según `data-model.md`
+- [X] T018 [CU-01] Crear `FranchiseDocument` en `src/main/java/com/franquicias/infrastructure/persistence/document/FranchiseDocument.java` para la colecciÃ³n `franchises`, con `Franchise.name` segÃºn `data-model.md`
 - [X] T019 [CU-01] Implementar `FranchiseRepositoryAdapter` en `src/main/java/com/franquicias/infrastructure/persistence/adapter/FranchiseRepositoryAdapter.java` con `save` y `findById` reactivos
 - [X] T020 [CU-01] Implementar `CreateFranchiseUseCase` en `src/main/java/com/franquicias/application/usecase/CreateFranchiseUseCase.java` devolviendo `Mono<Franchise>`
 - [X] T021 [CU-07] Implementar `UpdateFranchiseNameUseCase` en `src/main/java/com/franquicias/application/usecase/UpdateFranchiseNameUseCase.java`, lanzando `ResourceNotFoundException` si no existe
@@ -90,15 +90,15 @@ description: "Task list template for feature implementation"
 
 ### Pruebas (unitarias y de controller)
 
-- [X] T024 [P] [CU-02] Crear `src/test/java/com/franquicias/infrastructure/controller/BranchControllerTest.java` con `WebTestClient`: alta de sucursal (`201`), franquicia inexistente (`404`) y nombre vacío (`400`)
+- [X] T024 [P] [CU-02] Crear `src/test/java/com/franquicias/infrastructure/controller/BranchControllerTest.java` con `WebTestClient`: alta de sucursal (`201`), franquicia inexistente (`404`) y nombre vacÃ­o (`400`)
 - [X] T025 [P] [CU-08] Ampliar `src/test/java/com/franquicias/infrastructure/controller/BranchControllerTest.java` con `PATCH /api/v1/branches/{branchId}` exitoso (`200`) e inexistente (`404`)
-- [X] T026 [P] [CU-02] Crear `src/test/java/com/franquicias/application/usecase/AddBranchUseCaseTest.java` con Mockito y StepVerifier: éxito, franquicia inexistente y nombre inválido
-- [X] T027 [P] [CU-08] Crear `src/test/java/com/franquicias/application/usecase/UpdateBranchNameUseCaseTest.java` con Mockito y StepVerifier: éxito y sucursal inexistente
+- [X] T026 [P] [CU-02] Crear `src/test/java/com/franquicias/application/usecase/AddBranchUseCaseTest.java` con Mockito y StepVerifier: Ã©xito, franquicia inexistente y nombre invÃ¡lido
+- [X] T027 [P] [CU-08] Crear `src/test/java/com/franquicias/application/usecase/UpdateBranchNameUseCaseTest.java` con Mockito y StepVerifier: Ã©xito y sucursal inexistente
 
-### Implementación
+### ImplementaciÃ³n
 
-- [X] T028 [P] [CU-02] Crear `BranchResponse` en `src/main/java/com/franquicias/infrastructure/dto/response/BranchResponse.java` con `id`, `name` y `franchiseId` según `data-model.md` (`Branch.franchiseId`)
-- [X] T029 [CU-02] Crear `BranchDocument` en `src/main/java/com/franquicias/infrastructure/persistence/document/BranchDocument.java` para la colección `branches`, con `Branch.name` y `Branch.franchiseId` según `data-model.md`
+- [X] T028 [P] [CU-02] Crear `BranchResponse` en `src/main/java/com/franquicias/infrastructure/dto/response/BranchResponse.java` con `id`, `name` y `franchiseId` segÃºn `data-model.md` (`Branch.franchiseId`)
+- [X] T029 [CU-02] Crear `BranchDocument` en `src/main/java/com/franquicias/infrastructure/persistence/document/BranchDocument.java` para la colecciÃ³n `branches`, con `Branch.name` y `Branch.franchiseId` segÃºn `data-model.md`
 - [X] T030 [CU-02] Implementar `BranchRepositoryAdapter` en `src/main/java/com/franquicias/infrastructure/persistence/adapter/BranchRepositoryAdapter.java` con `save`, `findById` y `findByFranchiseId` reactivos
 - [X] T031 [CU-02] Implementar `AddBranchUseCase` en `src/main/java/com/franquicias/application/usecase/AddBranchUseCase.java`, verificando la franquicia con `FranchiseRepository` y lanzando `ResourceNotFoundException` si falta
 - [X] T032 [CU-08] Implementar `UpdateBranchNameUseCase` en `src/main/java/com/franquicias/application/usecase/UpdateBranchNameUseCase.java`, lanzando `ResourceNotFoundException` si no existe
@@ -113,33 +113,33 @@ description: "Task list template for feature implementation"
 
 ## Phase 4: CU-03, CU-04 y CU-09 - Agregar producto, eliminarlo y renombrarlo
 
-**Goal**: Gestionar el catálogo de productos de una sucursal.
+**Goal**: Gestionar el catÃ¡logo de productos de una sucursal.
 
 **Independent Test**: `POST /api/v1/branches/{branchId}/products` devuelve `201`; `DELETE /api/v1/branches/{branchId}/products/{productId}` devuelve `204`; `PATCH /api/v1/products/{productId}` devuelve `200`.
 
 ### Pruebas (unitarias y de controller)
 
-- [ ] T035 [P] [CU-03] Crear `src/test/java/com/franquicias/infrastructure/controller/ProductControllerTest.java` con `WebTestClient`: alta de producto (`201`), sucursal inexistente (`404`) y stock negativo (`400`)
-- [ ] T036 [P] [CU-04] Ampliar `src/test/java/com/franquicias/infrastructure/controller/ProductControllerTest.java` con `DELETE /api/v1/branches/{branchId}/products/{productId}` (`204`) y producto inexistente (`404`)
-- [ ] T037 [P] [CU-09] Ampliar `src/test/java/com/franquicias/infrastructure/controller/ProductControllerTest.java` con `PATCH /api/v1/products/{productId}` (`200`) y producto inexistente (`404`)
-- [ ] T038 [P] [CU-03] Crear `src/test/java/com/franquicias/application/usecase/AddProductUseCaseTest.java` con Mockito y StepVerifier: éxito, sucursal inexistente, nombre inválido y stock negativo
-- [ ] T039 [P] [CU-04] Crear `src/test/java/com/franquicias/application/usecase/DeleteProductUseCaseTest.java` con Mockito y StepVerifier: éxito, sucursal inexistente y producto inexistente
-- [ ] T040 [P] [CU-09] Crear `src/test/java/com/franquicias/application/usecase/UpdateProductNameUseCaseTest.java` con Mockito y StepVerifier: éxito y producto inexistente
+- [X] T035 [P] [CU-03] Crear `src/test/java/com/franquicias/infrastructure/controller/ProductControllerTest.java` con `WebTestClient`: alta de producto (`201`), sucursal inexistente (`404`) y stock negativo (`400`)
+- [X] T036 [P] [CU-04] Ampliar `src/test/java/com/franquicias/infrastructure/controller/ProductControllerTest.java` con `DELETE /api/v1/branches/{branchId}/products/{productId}` (`204`) y producto inexistente (`404`)
+- [X] T037 [P] [CU-09] Ampliar `src/test/java/com/franquicias/infrastructure/controller/ProductControllerTest.java` con `PATCH /api/v1/products/{productId}` (`200`) y producto inexistente (`404`)
+- [X] T038 [P] [CU-03] Crear `src/test/java/com/franquicias/application/usecase/AddProductUseCaseTest.java` con Mockito y StepVerifier: Ã©xito, sucursal inexistente, nombre invÃ¡lido y stock negativo
+- [X] T039 [P] [CU-04] Crear `src/test/java/com/franquicias/application/usecase/DeleteProductUseCaseTest.java` con Mockito y StepVerifier: Ã©xito, sucursal inexistente y producto inexistente
+- [X] T040 [P] [CU-09] Crear `src/test/java/com/franquicias/application/usecase/UpdateProductNameUseCaseTest.java` con Mockito y StepVerifier: Ã©xito y producto inexistente
 
-### Implementación
+### ImplementaciÃ³n
 
-- [ ] T041 [P] [CU-03] Crear `ProductRequest` en `src/main/java/com/franquicias/infrastructure/dto/request/ProductRequest.java` con `@NotBlank` para `Product.name` y `@NotNull @PositiveOrZero` para `Product.stock` según `data-model.md`
-- [ ] T042 [P] [CU-03] Crear `ProductResponse` en `src/main/java/com/franquicias/infrastructure/dto/response/ProductResponse.java` con `id`, `name`, `stock` y `branchId` según `data-model.md` (`Product.branchId`)
-- [ ] T043 [CU-03] Crear `ProductDocument` en `src/main/java/com/franquicias/infrastructure/persistence/document/ProductDocument.java` para la colección `products`, con `Product.name`, `Product.stock` y `Product.branchId` según `data-model.md`
-- [ ] T044 [CU-03] Implementar `ProductRepositoryAdapter` en `src/main/java/com/franquicias/infrastructure/persistence/adapter/ProductRepositoryAdapter.java` con `save`, `findById`, `deleteById` y `findByBranchId` reactivos
-- [ ] T045 [CU-03] Implementar `AddProductUseCase` en `src/main/java/com/franquicias/application/usecase/AddProductUseCase.java`, verificando la sucursal con `BranchRepository` y lanzando `ResourceNotFoundException` si falta
-- [ ] T046 [CU-04] Implementar `DeleteProductUseCase` en `src/main/java/com/franquicias/application/usecase/DeleteProductUseCase.java`, verificando sucursal y producto antes de borrar
-- [ ] T047 [CU-09] Implementar `UpdateProductNameUseCase` en `src/main/java/com/franquicias/application/usecase/UpdateProductNameUseCase.java`, lanzando `ResourceNotFoundException` si no existe
-- [ ] T048 [CU-03] Agregar el endpoint `POST /api/v1/branches/{branchId}/products` a `src/main/java/com/franquicias/infrastructure/controller/ProductController.java`
-- [ ] T049 [CU-04] Agregar el endpoint `DELETE /api/v1/branches/{branchId}/products/{productId}` a `src/main/java/com/franquicias/infrastructure/controller/ProductController.java`
-- [ ] T050 [CU-09] Agregar el endpoint `PATCH /api/v1/products/{productId}` a `src/main/java/com/franquicias/infrastructure/controller/ProductController.java`
+- [X] T041 [P] [CU-03] Crear `ProductRequest` en `src/main/java/com/franquicias/infrastructure/dto/request/ProductRequest.java` con `@NotBlank` para `Product.name` y `@NotNull @PositiveOrZero` para `Product.stock` segÃºn `data-model.md`
+- [X] T042 [P] [CU-03] Crear `ProductResponse` en `src/main/java/com/franquicias/infrastructure/dto/response/ProductResponse.java` con `id`, `name`, `stock` y `branchId` segÃºn `data-model.md` (`Product.branchId`)
+- [X] T043 [CU-03] Crear `ProductDocument` en `src/main/java/com/franquicias/infrastructure/persistence/document/ProductDocument.java` para la colecciÃ³n `products`, con `Product.name`, `Product.stock` y `Product.branchId` segÃºn `data-model.md`
+- [X] T044 [CU-03] Implementar `ProductRepositoryAdapter` en `src/main/java/com/franquicias/infrastructure/persistence/adapter/ProductRepositoryAdapter.java` con `save`, `findById`, `deleteById` y `findByBranchId` reactivos
+- [X] T045 [CU-03] Implementar `AddProductUseCase` en `src/main/java/com/franquicias/application/usecase/AddProductUseCase.java`, verificando la sucursal con `BranchRepository` y lanzando `ResourceNotFoundException` si falta
+- [X] T046 [CU-04] Implementar `DeleteProductUseCase` en `src/main/java/com/franquicias/application/usecase/DeleteProductUseCase.java`, verificando sucursal y producto antes de borrar
+- [X] T047 [CU-09] Implementar `UpdateProductNameUseCase` en `src/main/java/com/franquicias/application/usecase/UpdateProductNameUseCase.java`, lanzando `ResourceNotFoundException` si no existe
+- [X] T048 [CU-03] Agregar el endpoint `POST /api/v1/branches/{branchId}/products` a `src/main/java/com/franquicias/infrastructure/controller/ProductController.java`
+- [X] T049 [CU-04] Agregar el endpoint `DELETE /api/v1/branches/{branchId}/products/{productId}` a `src/main/java/com/franquicias/infrastructure/controller/ProductController.java`
+- [X] T050 [CU-09] Agregar el endpoint `PATCH /api/v1/products/{productId}` a `src/main/java/com/franquicias/infrastructure/controller/ProductController.java`
 
-**Checkpoint**: El catálogo de productos es funcional de forma independiente.
+**Checkpoint**: El catÃ¡logo de productos es funcional de forma independiente.
 
 **Commit sugerido**: `feat: agregar, eliminar y renombrar productos`
 
@@ -154,35 +154,35 @@ description: "Task list template for feature implementation"
 ### Pruebas (unitarias y de controller)
 
 - [ ] T051 [P] [CU-05] Ampliar `src/test/java/com/franquicias/infrastructure/controller/ProductControllerTest.java` con `PATCH /api/v1/products/{productId}/stock` (`200`), stock negativo (`400`) y producto inexistente (`404`)
-- [ ] T052 [P] [CU-05] Crear `src/test/java/com/franquicias/application/usecase/UpdateProductStockUseCaseTest.java` con Mockito y StepVerifier: éxito, stock negativo y producto inexistente
+- [ ] T052 [P] [CU-05] Crear `src/test/java/com/franquicias/application/usecase/UpdateProductStockUseCaseTest.java` con Mockito y StepVerifier: Ã©xito, stock negativo y producto inexistente
 
-### Implementación
+### ImplementaciÃ³n
 
-- [ ] T053 [P] [CU-05] Crear `StockRequest` en `src/main/java/com/franquicias/infrastructure/dto/request/StockRequest.java` con `@NotNull @PositiveOrZero` para `Product.stock` según `data-model.md`
-- [ ] T054 [CU-05] Implementar `UpdateProductStockUseCase` en `src/main/java/com/franquicias/application/usecase/UpdateProductStockUseCase.java`, preservando `Product.name` y `Product.branchId` según `data-model.md`
+- [ ] T053 [P] [CU-05] Crear `StockRequest` en `src/main/java/com/franquicias/infrastructure/dto/request/StockRequest.java` con `@NotNull @PositiveOrZero` para `Product.stock` segÃºn `data-model.md`
+- [ ] T054 [CU-05] Implementar `UpdateProductStockUseCase` en `src/main/java/com/franquicias/application/usecase/UpdateProductStockUseCase.java`, preservando `Product.name` y `Product.branchId` segÃºn `data-model.md`
 - [ ] T055 [CU-05] Agregar el endpoint `PATCH /api/v1/products/{productId}/stock` a `src/main/java/com/franquicias/infrastructure/controller/ProductController.java`
 
-**Checkpoint**: La modificación de stock queda cubierta.
+**Checkpoint**: La modificaciÃ³n de stock queda cubierta.
 
 **Commit sugerido**: `feat: modificar stock de producto`
 
 ---
 
-## Phase 6: CU-06 - Consultar el producto con más stock por sucursal
+## Phase 6: CU-06 - Consultar el producto con mÃ¡s stock por sucursal
 
-**Goal**: Obtener para una franquicia el producto con más stock de cada sucursal que tenga productos.
+**Goal**: Obtener para una franquicia el producto con mÃ¡s stock de cada sucursal que tenga productos.
 
-**Independent Test**: `GET /api/v1/franchises/{franchiseId}/top-stock-products` devuelve `200` con un elemento por sucursal con productos, omite sucursales vacías, resuelve empates con `stock DESC, name ASC` y devuelve `404` si la franquicia no existe.
+**Independent Test**: `GET /api/v1/franchises/{franchiseId}/top-stock-products` devuelve `200` con un elemento por sucursal con productos, omite sucursales vacÃ­as, resuelve empates con `stock DESC, name ASC` y devuelve `404` si la franquicia no existe.
 
 ### Pruebas (unitarias y de controller)
 
-- [ ] T056 [P] [CU-06] Crear `src/test/java/com/franquicias/infrastructure/controller/TopStockControllerTest.java` con `WebTestClient`: consulta exitosa (`200`), franquicia sin sucursales con productos (lista vacía) y franquicia inexistente (`404`)
-- [ ] T057 [P] [CU-06] Crear `src/test/java/com/franquicias/application/usecase/GetTopStockProductsUseCaseTest.java` con Mockito y StepVerifier: éxito, empate por nombre, sucursal sin productos, lista vacía y franquicia inexistente
+- [ ] T056 [P] [CU-06] Crear `src/test/java/com/franquicias/infrastructure/controller/TopStockControllerTest.java` con `WebTestClient`: consulta exitosa (`200`), franquicia sin sucursales con productos (lista vacÃ­a) y franquicia inexistente (`404`)
+- [ ] T057 [P] [CU-06] Crear `src/test/java/com/franquicias/application/usecase/GetTopStockProductsUseCaseTest.java` con Mockito y StepVerifier: Ã©xito, empate por nombre, sucursal sin productos, lista vacÃ­a y franquicia inexistente
 
-### Implementación
+### ImplementaciÃ³n
 
 - [ ] T058 [P] [CU-06] Crear `TopStockProductResponse` en `src/main/java/com/franquicias/infrastructure/dto/response/TopStockProductResponse.java` con los objetos `product` y `branch` del contrato en `contracts/api-v1.md`
-- [ ] T059 [CU-06] Agregar `findTopByBranchIdOrderByStockDescNameAsc(String)` al puerto `src/main/java/com/franquicias/domain/port/ProductRepository.java` e implementarlo en `src/main/java/com/franquicias/infrastructure/persistence/adapter/ProductRepositoryAdapter.java`, según `research.md`
+- [ ] T059 [CU-06] Agregar `findTopByBranchIdOrderByStockDescNameAsc(String)` al puerto `src/main/java/com/franquicias/domain/port/ProductRepository.java` e implementarlo en `src/main/java/com/franquicias/infrastructure/persistence/adapter/ProductRepositoryAdapter.java`, segÃºn `research.md`
 - [ ] T060 [CU-06] Implementar `GetTopStockProductsUseCase` en `src/main/java/com/franquicias/application/usecase/GetTopStockProductsUseCase.java`, combinando `findByFranchiseId` y el producto mayor con `flatMap`, omitiendo sucursales sin productos y lanzando `ResourceNotFoundException` si la franquicia falta
 - [ ] T061 [CU-06] Agregar el endpoint `GET /api/v1/franchises/{franchiseId}/top-stock-products` a `src/main/java/com/franquicias/infrastructure/controller/FranchiseController.java`
 
@@ -194,9 +194,9 @@ description: "Task list template for feature implementation"
 
 ## Phase 7: Docker
 
-**Purpose**: Permitir levantar la aplicación y MongoDB con un solo comando.
+**Purpose**: Permitir levantar la aplicaciÃ³n y MongoDB con un solo comando.
 
-- [ ] T062 [P] Crear `Dockerfile` multi-stage: etapa `build` con Maven/JDK 21 ejecutando `mvn package -DskipTests` y etapa `runtime` con JRE 21 slim, copiando el JAR y definiendo `ENTRYPOINT`, según `research.md`
+- [ ] T062 [P] Crear `Dockerfile` multi-stage: etapa `build` con Maven/JDK 21 ejecutando `mvn package -DskipTests` y etapa `runtime` con JRE 21 slim, copiando el JAR y definiendo `ENTRYPOINT`, segÃºn `research.md`
 - [ ] T063 [P] Crear `docker-compose.yml` con servicios `app` y `mongo`, pasando `SERVER_PORT` y `SPRING_DATA_MONGODB_URI` como variables de entorno y sin credenciales en el archivo
 - [ ] T064 [P] Crear `.dockerignore` excluyendo `target/`, `.git/` e `.idea/`
 - [ ] T065 Verificar el arranque local con `docker compose up --build` siguiendo los resultados esperados de `quickstart.md`
@@ -207,19 +207,19 @@ description: "Task list template for feature implementation"
 
 ---
 
-## Phase 8: Documentación (Swagger/OpenAPI y README)
+## Phase 8: DocumentaciÃ³n (Swagger/OpenAPI y README)
 
 **Purpose**: Documentar la API y dejar instrucciones de despliegue local y ejemplos de uso.
 
-- [ ] T066 [P] Configurar springdoc en `src/main/java/com/franquicias/infrastructure/config/OpenApiConfig.java` y `src/main/resources/application.yml` con título, versión y rutas de documentación, según `research.md`
+- [ ] T066 [P] Configurar springdoc en `src/main/java/com/franquicias/infrastructure/config/OpenApiConfig.java` y `src/main/resources/application.yml` con tÃ­tulo, versiÃ³n y rutas de documentaciÃ³n, segÃºn `research.md`
 - [ ] T067 [P] Anotar con `@Tag` y `@Operation` los controladores `src/main/java/com/franquicias/infrastructure/controller/FranchiseController.java`, `BranchController.java` y `ProductController.java` para documentar los nueve endpoints
-- [ ] T068 [P] Crear `src/test/java/com/franquicias/infrastructure/controller/OpenApiDocumentationTest.java` con `WebTestClient` verificando que la ruta de documentación responde `200`
+- [ ] T068 [P] Crear `src/test/java/com/franquicias/infrastructure/controller/OpenApiDocumentationTest.java` con `WebTestClient` verificando que la ruta de documentaciÃ³n responde `200`
 - [ ] T069 [P] Crear `README.md` con prerrequisitos, comandos `mvn test`, `mvn package` y `docker compose up --build`, variables de entorno y ejemplos de `curl` para los nueve endpoints, referenciando `contracts/api-v1.md` y `quickstart.md`
-- [ ] T070 Ejecutar `mvn test` y la validación de `quickstart.md` para confirmar que toda la feature sigue funcionando
+- [ ] T070 Ejecutar `mvn test` y la validaciÃ³n de `quickstart.md` para confirmar que toda la feature sigue funcionando
 
-**Checkpoint**: Documentación y verificación final completas.
+**Checkpoint**: DocumentaciÃ³n y verificaciÃ³n final completas.
 
-**Commit sugerido**: `docs: agregar OpenAPI, README y validación final`
+**Commit sugerido**: `docs: agregar OpenAPI, README y validaciÃ³n final`
 
 ---
 
@@ -227,22 +227,22 @@ description: "Task list template for feature implementation"
 
 ### Phase Dependencies
 
-- **Phase 1 (base)**: sin dependencias; bloquea todas las demás fases.
+- **Phase 1 (base)**: sin dependencias; bloquea todas las demÃ¡s fases.
 - **Phases 2-6 (casos de uso)**: dependen de la fase 1; se ejecutan en el orden solicitado. Cada fase es independientemente verificable.
 - **Phase 7 (Docker)**: depende de las fases 2-6 para probar el arranque completo.
-- **Phase 8 (documentación)**: depende de las fases 2-7 para documentar los endpoints finales.
+- **Phase 8 (documentaciÃ³n)**: depende de las fases 2-7 para documentar los endpoints finales.
 
 ### User Story Dependencies
 
 - **CU-01 / CU-07**: requieren la fase 1; no dependen de otros casos de uso.
-- **CU-02 / CU-08**: requieren la fase 1 y la franquicia creada en la fase 2 para las pruebas de integración manual.
+- **CU-02 / CU-08**: requieren la fase 1 y la franquicia creada en la fase 2 para las pruebas de integraciÃ³n manual.
 - **CU-03 / CU-04 / CU-09**: requieren la fase 1 y la sucursal creada en la fase 3 para las pruebas manuales.
 - **CU-05**: requiere un producto de la fase 4 para las pruebas manuales.
 - **CU-06**: requiere franquicias, sucursales y productos de las fases 2-5 para las pruebas manuales.
 
 ### Within Each Phase
 
-- Las pruebas se escriben primero y deben fallar antes de la implementación.
+- Las pruebas se escriben primero y deben fallar antes de la implementaciÃ³n.
 - Modelos/DTOs antes de repositorios; repositorios antes de casos de uso; casos de uso antes de controladores.
 - No se modifica el mismo archivo en tareas marcadas `[P]` dentro de una fase.
 
@@ -261,13 +261,13 @@ description: "Task list template for feature implementation"
 
 - **CU-01**: `T012` (controller test), `T014` (unit test), `T016` (request DTO), `T017` (response DTO), `T018` (document) en paralelo.
 - **CU-07**: `T013` y `T015` en paralelo; luego `T021` y `T023` de forma secuencial.
-- **CU-02**: `T024`, `T026`, `T028` en paralelo; luego `T029` → `T030` → `T031` → `T033`.
-- **CU-08**: `T025` y `T027` en paralelo; luego `T032` → `T034`.
-- **CU-03**: `T035`, `T038`, `T041`, `T042` en paralelo; luego `T043` → `T044` → `T045` → `T048`.
-- **CU-04**: `T036` y `T039` en paralelo; luego `T046` → `T049`.
-- **CU-09**: `T037` y `T040` en paralelo; luego `T047` → `T050`.
-- **CU-05**: `T051`, `T052`, `T053` en paralelo; luego `T054` → `T055`.
-- **CU-06**: `T056`, `T057`, `T058` en paralelo; luego `T059` → `T060` → `T061`.
+- **CU-02**: `T024`, `T026`, `T028` en paralelo; luego `T029` â†’ `T030` â†’ `T031` â†’ `T033`.
+- **CU-08**: `T025` y `T027` en paralelo; luego `T032` â†’ `T034`.
+- **CU-03**: `T035`, `T038`, `T041`, `T042` en paralelo; luego `T043` â†’ `T044` â†’ `T045` â†’ `T048`.
+- **CU-04**: `T036` y `T039` en paralelo; luego `T046` â†’ `T049`.
+- **CU-09**: `T037` y `T040` en paralelo; luego `T047` â†’ `T050`.
+- **CU-05**: `T051`, `T052`, `T053` en paralelo; luego `T054` â†’ `T055`.
+- **CU-06**: `T056`, `T057`, `T058` en paralelo; luego `T059` â†’ `T060` â†’ `T061`.
 
 ## Implementation Strategy
 
@@ -280,15 +280,15 @@ description: "Task list template for feature implementation"
 
 ### Incremental Delivery
 
-1. Base → MVP de franquicias (fase 2).
-2. Sucursales (fase 3) → catálogo de productos (fase 4).
-3. Stock (fase 5) → consulta de mayor stock (fase 6).
-4. Docker (fase 7) → documentación y verificación final (fase 8).
+1. Base â†’ MVP de franquicias (fase 2).
+2. Sucursales (fase 3) â†’ catÃ¡logo de productos (fase 4).
+3. Stock (fase 5) â†’ consulta de mayor stock (fase 6).
+4. Docker (fase 7) â†’ documentaciÃ³n y verificaciÃ³n final (fase 8).
 5. Cada fase aporta valor sin romper las anteriores y es commiteable por separado.
 
 ### Fuera de alcance
 
-No se incluyen tareas de seguridad, caché, paginación, Terraform ni despliegue en la nube.
+No se incluyen tareas de seguridad, cachÃ©, paginaciÃ³n, Terraform ni despliegue en la nube.
 
 ---
 
