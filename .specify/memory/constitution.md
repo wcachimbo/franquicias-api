@@ -1,50 +1,143 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Constitución del proyecto franquicias-api
 
-## Core Principles
+API REST para administrar franquicias, sucursales y productos.
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## Principios principales
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. Programación reactiva
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+El proyecto DEBE desarrollarse con Java 21, Spring Boot 3 y WebFlux.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Todas las operaciones, desde los controladores hasta la base de datos, DEBEN trabajar de forma reactiva utilizando `Mono` y `Flux`.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+NO SE DEBEN utilizar métodos u operaciones que bloqueen la ejecución de los procesos reactivos.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Motivo:** Para aprovechar WebFlux, toda la aplicación debe trabajar de forma reactiva. Si una parte utiliza operaciones bloqueantes, puede afectar el rendimiento y la capacidad de atender varias solicitudes al mismo tiempo.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### II. Arquitectura hexagonal y código sencillo
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+El proyecto DEBE organizarse en tres capas:
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- `domain`: contiene las reglas y modelos principales del negocio.
+- `application`: contiene los casos de uso y define cómo se comunican las capas.
+- `infrastructure`: contiene los controladores, repositorios y conexiones con servicios externos.
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+Las dependencias DEBEN seguir este orden:
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+`infrastructure` → `application` → `domain`.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+La capa `domain` NO DEBE depender de Spring, MongoDB ni de otros frameworks.
+
+NO SE DEBEN crear clases, capas o estructuras adicionales si no son necesarias para el funcionamiento del proyecto.
+
+**Motivo:** Esta organización permite mantener las reglas del negocio separadas de las herramientas utilizadas para desarrollar la aplicación. También facilita los cambios y las pruebas.
+
+### III. Base de datos MongoDB
+
+El proyecto DEBE utilizar el driver reactivo de MongoDB.
+
+Los repositorios DEBEN trabajar con `Mono` y `Flux`.
+
+NO SE DEBEN utilizar consultas ni conexiones que bloqueen la ejecución de la aplicación.
+
+**Motivo:** La conexión con MongoDB debe mantener el mismo funcionamiento reactivo que el resto de la aplicación.
+
+### IV. Pruebas unitarias
+
+Toda funcionalidad nueva o modificación importante DEBE incluir pruebas unitarias.
+
+Se DEBEN utilizar:
+
+- JUnit 5.
+- Mockito.
+- StepVerifier para probar los procesos reactivos.
+
+Las pruebas DEBEN cubrir como mínimo:
+- Casos exitosos.
+- Casos de error.
+- Resultados vacíos, cuando corresponda.
+
+Las pruebas unitarias NO DEBEN necesitar una conexión a una base de datos MongoDB externa.
+
+**Motivo:** Las pruebas permiten comprobar que el código funciona correctamente y que los cambios no dañan funcionalidades existentes.
+
+### V. Validaciones y manejo de errores
+
+Los datos recibidos por la API DEBEN validarse utilizando Bean Validation.
+
+Los errores DEBEN manejarse desde un punto central de la aplicación y devolverse en un formato JSON uniforme.
+
+Se DEBEN utilizar los siguientes códigos HTTP:
+
+- `400`: datos incorrectos o validaciones fallidas.
+- `404`: recurso no encontrado.
+- `409`: conflicto con alguna regla del negocio.
+- `500`: error interno no esperado.
+
+Las respuestas NO DEBEN mostrar información interna, contraseñas, detalles técnicos ni trazas de errores.
+
+**Motivo:** Todos los servicios deben responder los errores de la misma manera para facilitar su uso y mantenimiento.
+
+### VI. Configuración y seguridad
+
+Los valores que pueden cambiar según el ambiente DEBEN configurarse mediante variables de entorno.
+
+Esto incluye:
+- Dirección de conexión a MongoDB.
+- Puerto de la aplicación.
+- Usuarios y contraseñas.
+- Otras configuraciones propias de cada ambiente.
+
+NO SE DEBEN guardar contraseñas, tokens ni información sensible dentro del código o del repositorio Git.
+
+El proyecto DEBE incluir un archivo `docker-compose.yml` para ejecutar la aplicación y MongoDB sin tener que configurar cada servicio manualmente.
+
+**Motivo:** Esto permite ejecutar el proyecto en diferentes ambientes sin modificar el código y evita publicar información confidencial.
+
+## Restricciones del proyecto
+
+- La API solo administrará franquicias, sucursales y productos.
+- No se agregarán funcionalidades o recursos que no estén definidos en los requerimientos.
+- Se utilizarán obligatoriamente Java 21 y Spring Boot 3.
+- La comunicación con los clientes será mediante endpoints REST.
+- Todas las respuestas de la API serán en formato JSON.
+
+## Flujo de desarrollo y calidad
+
+- Los commits DEBEN seguir el formato convencional:
+  - `feat:` para nuevas funcionalidades.
+  - `fix:` para correcciones.
+  - `docs:` para documentación.
+  - `test:` para pruebas.
+- Todo cambio DEBE pasar las pruebas unitarias antes de integrarse.
+- En cada revisión de código se DEBE comprobar:
+  - Que se cumplan los principios de esta constitución.
+  - Que no existan operaciones bloqueantes.
+  - Que no se publiquen contraseñas ni información sensible.
+  - Que se respete la separación de las tres capas.
+- Cualquier estructura o complejidad adicional DEBE tener una justificación.
+
+## Gobierno del proyecto
+
+Esta constitución define las reglas técnicas que DEBEN seguirse durante el desarrollo.
+
+Si se necesita cambiar alguna regla, se DEBE presentar una propuesta explicando:
+
+- Qué se quiere cambiar.
+- Por qué se necesita el cambio.
+- Qué partes del proyecto se verán afectadas.
+- Cómo se realizará la adaptación.
+
+Los cambios DEBEN ser aprobados antes de aplicarse.
+
+El cumplimiento de estas reglas se revisará en cada Pull Request. Cualquier incumplimiento DEBE corregirse antes de integrar los cambios.
+
+## Versionado de la constitución
+
+- **MAJOR:** cambios importantes que eliminan o modifican reglas existentes.
+- **MINOR:** incorporación de nuevas reglas o ampliación de las existentes.
+- **PATCH:** correcciones de redacción, aclaraciones o ajustes que no cambian las reglas.
+
+**Versión:** 1.0.0  
+**Fecha de aprobación:** 2026-12-20  
+**Última modificación:** 2026-12-20
