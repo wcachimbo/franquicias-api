@@ -34,17 +34,17 @@ description: "Task list template for feature implementation"
 
 **⚠️ CRITICAL**: Ninguna fase de caso de uso puede comenzar hasta completar esta fase.
 
-- [ ] T001 [P] Crear `pom.xml` con Java 21, Spring Boot 3.x, WebFlux, Spring Data Reactive MongoDB, Bean Validation, springdoc-openapi webflux UI, JUnit 5, Mockito, Reactor Test y WebFlux Test
-- [ ] T002 [P] Crear la clase principal `src/main/java/com/franquicias/FranquiciasApplication.java`
-- [ ] T003 [P] Crear la estructura de paquetes bajo `src/main/java/com/franquicias/` (`domain/model`, `domain/port`, `domain/exception`, `application/usecase`, `infrastructure/controller`, `infrastructure/dto/request`, `infrastructure/dto/response`, `infrastructure/persistence/document`, `infrastructure/persistence/adapter`, `infrastructure/exception`, `infrastructure/config`) y bajo `src/test/java/com/franquicias/` (`application/usecase`, `infrastructure/controller`, `domain/model`, `infrastructure/exception`)
-- [ ] T004 [P] Configurar `src/main/resources/application.yml` con `SERVER_PORT` (default `8080`), `SPRING_DATA_MONGODB_URI` (default `mongodb://localhost:27017/franquicias`) y las rutas de springdoc, según `research.md`
-- [ ] T005 [P] Crear el modelo `Franchise` en `src/main/java/com/franquicias/domain/model/Franchise.java` con `id` y `name` según `data-model.md` (`Franchise.name`); sin importaciones de Spring
-- [ ] T006 [P] Crear el modelo `Branch` en `src/main/java/com/franquicias/domain/model/Branch.java` con `id`, `name` y `franchiseId` según `data-model.md` (`Branch.name`, `Branch.franchiseId`)
-- [ ] T007 [P] Crear el modelo `Product` en `src/main/java/com/franquicias/domain/model/Product.java` con `id`, `name`, `stock` y `branchId` según `data-model.md` (`Product.name`, `Product.stock`, `Product.branchId`)
-- [ ] T008 [P] Crear los puertos `FranchiseRepository`, `BranchRepository` y `ProductRepository` en `src/main/java/com/franquicias/domain/port/` con firmas `Mono`/`Flux`, sin dependencias de Spring
-- [ ] T009 [P] Crear las excepciones de dominio `ResourceNotFoundException` y `BusinessConflictException` en `src/main/java/com/franquicias/domain/exception/`
-- [ ] T010 Crear `ErrorResponse` en `src/main/java/com/franquicias/infrastructure/exception/ErrorResponse.java` y `GlobalExceptionHandler` con `@RestControllerAdvice` en `src/main/java/com/franquicias/infrastructure/exception/GlobalExceptionHandler.java`, mapeando `400`/`404`/`409`/`500` sin exponer trazas, según `contracts/api-v1.md`
-- [ ] T011 [P] Crear `src/test/java/com/franquicias/domain/model/DomainModelTest.java` verificando que se rechazan nombres vacíos y stock negativo en los modelos de `data-model.md` (`Franchise.name`, `Branch.name`, `Product.name`, `Product.stock`)
+- [X] T001 [P] Crear `pom.xml` con Java 21, Spring Boot 3.x, WebFlux, Spring Data Reactive MongoDB, Bean Validation, springdoc-openapi webflux UI, JUnit 5, Mockito, Reactor Test y WebFlux Test
+- [X] T002 [P] Crear la clase principal `src/main/java/com/franquicias/FranquiciasApplication.java`
+- [X] T003 [P] Crear la estructura de paquetes bajo `src/main/java/com/franquicias/` (`domain/model`, `domain/port`, `domain/exception`, `application/usecase`, `infrastructure/controller`, `infrastructure/dto/request`, `infrastructure/dto/response`, `infrastructure/persistence/document`, `infrastructure/persistence/adapter`, `infrastructure/exception`, `infrastructure/config`) y bajo `src/test/java/com/franquicias/` (`application/usecase`, `infrastructure/controller`, `domain/model`, `infrastructure/exception`)
+- [X] T004 [P] Configurar `src/main/resources/application.yml` con `SERVER_PORT` (default `8080`), `SPRING_DATA_MONGODB_URI` (default `mongodb://localhost:27017/franquicias`) y las rutas de springdoc, según `research.md`
+- [X] T005 [P] Crear el modelo `Franchise` en `src/main/java/com/franquicias/domain/model/Franchise.java` con `id` y `name` según `data-model.md` (`Franchise.name`); sin importaciones de Spring
+- [X] T006 [P] Crear el modelo `Branch` en `src/main/java/com/franquicias/domain/model/Branch.java` con `id`, `name` y `franchiseId` según `data-model.md` (`Branch.name`, `Branch.franchiseId`)
+- [X] T007 [P] Crear el modelo `Product` en `src/main/java/com/franquicias/domain/model/Product.java` con `id`, `name`, `stock` y `branchId` según `data-model.md` (`Product.name`, `Product.stock`, `Product.branchId`)
+- [X] T008 [P] Crear los puertos `FranchiseRepository`, `BranchRepository` y `ProductRepository` en `src/main/java/com/franquicias/domain/port/` con firmas `Mono`/`Flux`, sin dependencias de Spring
+- [X] T009 [P] Crear las excepciones de dominio `ResourceNotFoundException` y `BusinessConflictException` en `src/main/java/com/franquicias/domain/exception/`
+- [X] T010 Crear `ErrorResponse` en `src/main/java/com/franquicias/infrastructure/exception/ErrorResponse.java` y `GlobalExceptionHandler` con `@RestControllerAdvice` en `src/main/java/com/franquicias/infrastructure/exception/GlobalExceptionHandler.java`, mapeando `400`/`404`/`409`/`500` sin exponer trazas, según `contracts/api-v1.md`
+- [X] T011 [P] Crear `src/test/java/com/franquicias/domain/model/DomainModelTest.java` verificando que se rechazan nombres vacíos y stock negativo en los modelos de `data-model.md` (`Franchise.name`, `Branch.name`, `Product.name`, `Product.stock`)
 
 **Checkpoint**: Base lista; las fases de casos de uso pueden comenzar.
 
