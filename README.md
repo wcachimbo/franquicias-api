@@ -2,7 +2,7 @@
 
 API REST reactiva para administrar franquicias, sus sucursales y los productos ofertados en cada sucursal, incluyendo el control de stock y la consulta del producto con mayor stock por sucursal.
 
-> Proyecto desarrollado con enfoque de desarrollo guiado por especificaciones (Spec Kit) y asistencia de IA.
+> Proyecto desarrollado con enfoque de desarrollo guiado por especificaciones (Spec Kit) y asistencia de IA. La especificación, el plan técnico y la lista de tareas están en la carpeta `specs/`, y los principios del proyecto en `.specify/memory/constitution.md`. El código generado fue revisado y ajustado manualmente.
 
 ## Descripción del proyecto
 
@@ -15,16 +15,23 @@ El sistema permite:
 
 La API se expone bajo `/api/v1`, responde en JSON y no requiere autenticación en esta versión.
 
+**API desplegada en AWS:** https://fr-6a3ef098616e466aaf1cde3e38e0a22c.ecs.us-east-1.on.aws
+
+- Swagger UI: https://fr-6a3ef098616e466aaf1cde3e38e0a22c.ecs.us-east-1.on.aws/swagger-ui.html
+- Health check: https://fr-6a3ef098616e466aaf1cde3e38e0a22c.ecs.us-east-1.on.aws/actuator/health
+
 ## Tecnologías
 
 - Java 21
 - Spring Boot 3 (WebFlux)
 - Spring Data Reactive MongoDB
+- Spring Boot Actuator (health check)
 - Maven
-- MongoDB 7
+- MongoDB 7 (local con Docker) y MongoDB Atlas (nube)
 - springdoc-openapi (Swagger UI)
 - JUnit 5, Mockito, Reactor Test, WebTestClient
 - Docker y Docker Compose
+- AWS: Amazon ECR, Amazon ECS Express Mode (Fargate), Systems Manager Parameter Store y CloudWatch Logs
 
 ## Arquitectura
 
@@ -103,7 +110,16 @@ java -jar target/franquicias-api-0.0.1-SNAPSHOT.jar
 | `SERVER_PORT` | Puerto HTTP de la aplicación | `8080` |
 | `SPRING_DATA_MONGODB_URI` | URI de conexión a MongoDB | `mongodb://localhost:27017/franquicias` (dev) / obligatoria en `prod`; Docker Compose usa `mongodb://mongo:27017/franquicias` |
 
-No hay credenciales hardcodeadas en el repositorio. Para entornos con autenticación, define la URI completa mediante `SPRING_DATA_MONGODB_URI`.
+No hay credenciales hardcodeadas en el repositorio. Para entornos con autenticación (por ejemplo MongoDB Atlas), define la URI completa mediante `SPRING_DATA_MONGODB_URI`.
+
+Para probar localmente contra una base remota, copia `.env.example` a `.env`, completa tus credenciales y ejecuta la imagen con `--env-file`:
+
+```bash
+cp .env.example .env
+docker run --rm -p 8080:8080 --env-file .env franquicias-api:v1
+```
+
+El archivo `.env` está en `.gitignore` y nunca se sube al repositorio. En AWS, la URI se inyecta desde Parameter Store.
 
 Los valores compartidos están en `application.properties`; las opciones de cada entorno están en `application-dev.properties` y `application-prod.properties`. Para activar producción, define `SPRING_PROFILES_ACTIVE=prod` y `SPRING_DATA_MONGODB_URI` antes de iniciar la aplicación.
 
@@ -121,9 +137,11 @@ Los valores compartidos están en `application.properties`; las opciones de cada
 | PATCH | `/api/v1/products/{productId}/stock` | Modificar stock de producto | 200, 400, 404 |
 | GET | `/api/v1/franchises/{franchiseId}/top-stock-products` | Producto con más stock por sucursal | 200, 404 |
 
+Además, `GET /actuator/health` expone el estado de la aplicación (lo usa el balanceador de carga en AWS).
+
 ### Ejemplos curl
 
-> Reemplaza `{franchiseId}`, `{branchId}` y `{productId}` por los IDs devueltos por la API.
+> Reemplaza `{franchiseId}`, `{branchId}` y `{productId}` por los IDs devueltos por la API. Para probar la versión desplegada, cambia `http://localhost:8080` por la URL pública. En PowerShell, usa `curl.exe` en lugar de `curl`.
 
 Crear franquicia:
 
@@ -193,6 +211,33 @@ Consultar producto con más stock por sucursal:
 curl http://localhost:8080/api/v1/franchises/{franchiseId}/top-stock-products
 ```
 
+## Despliegue en AWS
+
+La API está desplegada en AWS con MongoDB Atlas como base de datos:
+
+| Pieza | Servicio |
+|---|---|
+| Imagen Docker | Amazon ECR |
+| Ejecución | Amazon ECS Express Mode (Fargate + Application Load Balancer) |
+| Base de datos | MongoDB Atlas (cluster gratuito M0, AWS us-east-1) |
+| Secreto de conexión | AWS Systems Manager Parameter Store (SecureString) |
+| Logs | Amazon CloudWatch Logs |
+
+### Cómo se despliega
+
+1. Construir la imagen para `linux/amd64` y subirla a ECR (reemplaza `<ACCOUNT_ID>` por el ID de tu cuenta de AWS):
+
+```bash
+docker build --platform linux/amd64 -t franquicias-api:v1 .
+aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com
+docker tag franquicias-api:v1 <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/franquicias-api:v1
+docker push <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/franquicias-api:v1
+```
+
+2. Guardar la URI de MongoDB Atlas como parámetro `SecureString` en Parameter Store (por ejemplo, `/franquicias/mongodb-uri`).
+3. Crear el servicio en ECS Express Mode con la imagen, arquitectura `x86_64`, puerto `8080`, health check `/actuator/health` y la variable `SPRING_DATA_MONGODB_URI` de tipo *Secret* apuntando al parámetro. El rol de ejecución de la tarea necesita el permiso `ssm:GetParameters` sobre ese parámetro.
+4. Para desplegar una versión nueva: construir y subir la imagen con una etiqueta nueva (`v2`, `v3`, ...) y actualizar el servicio con el nuevo `Image URI`. ECS reemplaza la tarea una vez que el health check pasa.
+
 ## Cómo ejecutar las pruebas
 
 ```bash
@@ -206,6 +251,7 @@ Las pruebas unitarias (JUnit 5 + Mockito + StepVerifier/WebTestClient) no requie
 - **¿Por qué WebFlux?** Para manejar las solicitudes de forma reactiva/no bloqueante de extremo a extremo (`Mono`/`Flux`), mejorando el uso de recursos ante concurrencia y manteniendo un modelo consistente con el driver reactivo de MongoDB.
 - **¿Por qué MongoDB?** Porque su modelo de documentos y su driver reactivo encajan con el dominio (franquicias/sucursales/productos) y permiten persistencia flexible sin esquema rígido, manteniendo la cadena reactiva hasta la base de datos.
 - **¿Por qué tres colecciones?** `franchises`, `branches` y `products` se separan para respetar los límites del agregado, evitar documentos embebidos que crezcan sin control y facilitar operaciones puntuales (renombrar, cambiar stock, eliminar producto, consultar top stock por sucursal) mediante referencias por ID.
+- **¿Por qué ECS Express Mode?** Permite desplegar la imagen Docker existente sin cambiar el código, y crea automáticamente el balanceador, los grupos de seguridad, el escalado y los logs. La conexión a la base de datos se guarda como secreto cifrado en Parameter Store y no queda visible en la definición de la tarea.
 
 ## Mejoras futuras
 
@@ -213,5 +259,8 @@ Las pruebas unitarias (JUnit 5 + Mockito + StepVerifier/WebTestClient) no requie
 - Paginación y filtros en listados.
 - Operaciones de eliminación/consulta para franquicias y sucursales.
 - Historial de movimientos de stock.
-- Observabilidad (métricas/tracing) y pipeline CI/CD.
+- Observabilidad (métricas y tracing).
+- Pipeline CI/CD con GitHub Actions (construcción, imagen a ECR y despliegue automático).
+- Infraestructura como código con Terraform.
+- Restringir el acceso de red a Atlas (PrivateLink).
 - Pruebas de integración con Testcontainers.
