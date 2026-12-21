@@ -23,7 +23,7 @@ description: "Task list template for feature implementation"
 ## Path Conventions
 
 - **Proyecto único**: `pom.xml` en la raíz; código en `src/main/java/com/franquicias/`; pruebas en `src/test/java/com/franquicias/`.
-- **Recursos**: `src/main/resources/application.yml`.
+- **Recursos**: `src/main/resources/application.properties`, `application-dev.properties` y `application-prod.properties`.
 - **Artefactos de contenedor**: `Dockerfile`, `docker-compose.yml`, `.dockerignore` en la raíz.
 
 ---
@@ -37,7 +37,7 @@ description: "Task list template for feature implementation"
 - [X] T001 [P] Crear `pom.xml` con Java 21, Spring Boot 3.x, WebFlux, Spring Data Reactive MongoDB, Bean Validation, springdoc-openapi webflux UI, JUnit 5, Mockito, Reactor Test y WebFlux Test
 - [X] T002 [P] Crear la clase principal `src/main/java/com/franquicias/FranquiciasApplication.java`
 - [X] T003 [P] Crear la estructura de paquetes bajo `src/main/java/com/franquicias/` (`domain/model`, `domain/port`, `domain/exception`, `application/usecase`, `infrastructure/controller`, `infrastructure/dto/request`, `infrastructure/dto/response`, `infrastructure/persistence/document`, `infrastructure/persistence/adapter`, `infrastructure/exception`, `infrastructure/config`) y bajo `src/test/java/com/franquicias/` (`application/usecase`, `infrastructure/controller`, `domain/model`, `infrastructure/exception`)
-- [X] T004 [P] Configurar `src/main/resources/application.yml` con `SERVER_PORT` (default `8080`), `SPRING_DATA_MONGODB_URI` (default `mongodb://localhost:27017/franquicias`) y las rutas de springdoc, según `research.md`
+- [X] T004 [P] Configurar `src/main/resources/application.properties` con valores compartidos, `application-dev.properties` con defaults locales y `application-prod.properties` con variables requeridas para producción
 - [X] T005 [P] Crear el modelo `Franchise` en `src/main/java/com/franquicias/domain/model/Franchise.java` con `id` y `name` según `data-model.md` (`Franchise.name`); sin importaciones de Spring
 - [X] T006 [P] Crear el modelo `Branch` en `src/main/java/com/franquicias/domain/model/Branch.java` con `id`, `name` y `franchiseId` según `data-model.md` (`Branch.name`, `Branch.franchiseId`)
 - [X] T007 [P] Crear el modelo `Product` en `src/main/java/com/franquicias/domain/model/Product.java` con `id`, `name`, `stock` y `branchId` según `data-model.md` (`Product.name`, `Product.stock`, `Product.branchId`)
@@ -211,7 +211,7 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Documentar la API y dejar instrucciones de despliegue local y ejemplos de uso.
 
-- [X] T066 [P] Configurar springdoc en `src/main/java/com/franquicias/infrastructure/config/OpenApiConfig.java` y `src/main/resources/application.yml` con título, versión y rutas de documentación, según `research.md`
+- [X] T066 [P] Configurar springdoc en `src/main/java/com/franquicias/infrastructure/config/OpenApiConfig.java` y `src/main/resources/application.properties` con título, versión y rutas de documentación, según `research.md`
 - [X] T067 [P] Anotar con `@Tag` y `@Operation` los controladores `src/main/java/com/franquicias/infrastructure/controller/FranchiseController.java`, `BranchController.java` y `ProductController.java` para documentar los nueve endpoints
 - [X] T068 [P] Crear `src/test/java/com/franquicias/infrastructure/controller/OpenApiDocumentationTest.java` con `WebTestClient` verificando que la ruta de documentación responde `200`
 - [X] T069 [P] Crear `README.md` con prerrequisitos, comandos `mvn test`, `mvn package` y `docker compose up --build`, variables de entorno y ejemplos de `curl` para los nueve endpoints, referenciando `contracts/api-v1.md` y `quickstart.md`

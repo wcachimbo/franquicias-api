@@ -81,7 +81,7 @@ La API queda disponible en `http://localhost:8080` y Swagger UI en `http://local
 ## Cómo ejecutarlo sin Docker
 
 1. Inicia MongoDB localmente (por defecto en `mongodb://localhost:27017`).
-2. Exporta variables de entorno si necesitas valores distintos (ver sección siguiente).
+2. La aplicación usa el perfil `dev` por defecto. Para producción, activa el perfil `prod` y configura la URI de MongoDB.
 3. Ejecuta la aplicación:
 
 ```bash
@@ -99,10 +99,13 @@ java -jar target/franquicias-api-0.0.1-SNAPSHOT.jar
 
 | Variable | Descripción | Valor por defecto |
 |---|---|---|
+| `SPRING_PROFILES_ACTIVE` | Perfil de configuración de Spring | `dev` |
 | `SERVER_PORT` | Puerto HTTP de la aplicación | `8080` |
-| `SPRING_DATA_MONGODB_URI` | URI de conexión a MongoDB | `mongodb://localhost:27017/franquicias` (local) / `mongodb://mongo:27017/franquicias` (docker-compose) |
+| `SPRING_DATA_MONGODB_URI` | URI de conexión a MongoDB | `mongodb://localhost:27017/franquicias` (dev) / obligatoria en `prod`; Docker Compose usa `mongodb://mongo:27017/franquicias` |
 
 No hay credenciales hardcodeadas en el repositorio. Para entornos con autenticación, define la URI completa mediante `SPRING_DATA_MONGODB_URI`.
+
+Los valores compartidos están en `application.properties`; las opciones de cada entorno están en `application-dev.properties` y `application-prod.properties`. Para activar producción, define `SPRING_PROFILES_ACTIVE=prod` y `SPRING_DATA_MONGODB_URI` antes de iniciar la aplicación.
 
 ## Endpoints (`/api/v1`)
 

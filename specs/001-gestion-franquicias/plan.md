@@ -66,7 +66,9 @@ specs/001-gestion-franquicias/
 pom.xml
 Dockerfile
 docker-compose.yml
-src/main/resources/application.yml
+src/main/resources/application.properties
+src/main/resources/application-dev.properties
+src/main/resources/application-prod.properties
 src/main/java/com/franquicias/
 ├── FranquiciasApplication.java
 ├── domain/
