@@ -1,5 +1,6 @@
 package com.franquicias.application.usecase;
 
+import com.franquicias.domain.exception.MessageCode;
 import com.franquicias.domain.exception.ResourceNotFoundException;
 import com.franquicias.domain.port.BranchRepository;
 import com.franquicias.domain.port.ProductRepository;
@@ -17,14 +18,14 @@ public class DeleteProductUseCase {
     public Mono<Void> execute(String branchId, String productId) {
         return branchRepository.findById(branchId)
                 .switchIfEmpty(Mono.error(new ResourceNotFoundException(
-                        "Sucursal no encontrada: " + branchId)))
+                        MessageCode.BRANCH_NOT_FOUND_BY_ID, branchId)))
                 .flatMap(branch -> productRepository.findById(productId))
                 .switchIfEmpty(Mono.error(new ResourceNotFoundException(
-                        "Producto no encontrado: " + productId)))
+                        MessageCode.PRODUCT_NOT_FOUND_BY_ID, productId)))
                 .flatMap(product -> {
                     if (!branchId.equals(product.branchId())) {
                         return Mono.error(new ResourceNotFoundException(
-                                "Producto no encontrado: " + productId));
+                                MessageCode.PRODUCT_NOT_FOUND_BY_ID, productId));
                     }
                     return productRepository.deleteById(productId);
                 });

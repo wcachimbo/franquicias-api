@@ -5,6 +5,7 @@ import static org.mockito.Mockito.when;
 
 import com.franquicias.application.usecase.AddBranchUseCase;
 import com.franquicias.application.usecase.UpdateBranchNameUseCase;
+import com.franquicias.domain.exception.MessageCode;
 import com.franquicias.domain.exception.ResourceNotFoundException;
 import com.franquicias.domain.model.Branch;
 import org.junit.jupiter.api.Test;
@@ -48,7 +49,7 @@ class BranchControllerTest {
     @Test
     void addBranchToUnknownFranchiseReturns404() {
         when(addBranchUseCase.execute("f999", "Centro"))
-                .thenReturn(Mono.error(new ResourceNotFoundException("Franquicia no encontrada: f999")));
+                .thenReturn(Mono.error(new ResourceNotFoundException(MessageCode.FRANCHISE_NOT_FOUND_BY_ID, "f999")));
 
         webTestClient.post()
                 .uri("/api/v1/franchises/f999/branches")
@@ -97,7 +98,7 @@ class BranchControllerTest {
     @Test
     void updateUnknownBranchReturns404() {
         when(updateBranchNameUseCase.execute("b999", "Nuevo nombre"))
-                .thenReturn(Mono.error(new ResourceNotFoundException("Sucursal no encontrada: b999")));
+                .thenReturn(Mono.error(new ResourceNotFoundException(MessageCode.BRANCH_NOT_FOUND_BY_ID, "b999")));
 
         webTestClient.patch()
                 .uri("/api/v1/branches/b999")

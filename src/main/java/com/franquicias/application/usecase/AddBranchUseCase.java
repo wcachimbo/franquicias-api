@@ -1,5 +1,6 @@
 package com.franquicias.application.usecase;
 
+import com.franquicias.domain.exception.MessageCode;
 import com.franquicias.domain.exception.ResourceNotFoundException;
 import com.franquicias.domain.model.Branch;
 import com.franquicias.domain.port.BranchRepository;
@@ -19,7 +20,7 @@ public class AddBranchUseCase {
     public Mono<Branch> execute(String franchiseId, String name) {
         return franchiseRepository.findById(franchiseId)
                 .switchIfEmpty(Mono.error(new ResourceNotFoundException(
-                        "Franquicia no encontrada: " + franchiseId)))
+                        MessageCode.FRANCHISE_NOT_FOUND_BY_ID, franchiseId)))
                 .flatMap(franchise -> branchRepository.save(new Branch(null, name, franchiseId)));
     }
 }

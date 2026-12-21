@@ -1,5 +1,6 @@
 package com.franquicias.application.usecase;
 
+import com.franquicias.domain.exception.MessageCode;
 import com.franquicias.domain.exception.ResourceNotFoundException;
 import com.franquicias.domain.model.TopStockProduct;
 import com.franquicias.domain.port.BranchRepository;
@@ -21,7 +22,7 @@ public class GetTopStockProductsUseCase {
     public Flux<TopStockProduct> execute(String franchiseId) {
         return franchiseRepository.findById(franchiseId)
                 .switchIfEmpty(Mono.error(new ResourceNotFoundException(
-                        "Franquicia no encontrada: " + franchiseId)))
+                        MessageCode.FRANCHISE_NOT_FOUND_BY_ID, franchiseId)))
                 .flatMapMany(franchise -> branchRepository.findByFranchiseId(franchiseId))
                 .concatMap(branch -> productRepository.findTopByBranchIdOrderByStockDescNameAsc(branch.id())
                         .map(product -> new TopStockProduct(product, branch)));
