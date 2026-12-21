@@ -4,18 +4,16 @@ import com.franquicias.domain.model.Product;
 import com.franquicias.domain.port.ProductRepository;
 import com.franquicias.infrastructure.persistence.document.ProductDocument;
 import com.franquicias.infrastructure.persistence.repository.ProductMongoRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Component
+@RequiredArgsConstructor
 public class ProductRepositoryAdapter implements ProductRepository {
 
     private final ProductMongoRepository repository;
-
-    public ProductRepositoryAdapter(ProductMongoRepository repository) {
-        this.repository = repository;
-    }
 
     @Override
     public Mono<Product> save(Product product) {

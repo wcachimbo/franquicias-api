@@ -16,6 +16,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -27,6 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
 @RestController
+@RequiredArgsConstructor
 @Tag(name = "Productos", description = "Operaciones sobre productos")
 public class ProductController {
 
@@ -35,15 +37,6 @@ public class ProductController {
     private final UpdateProductNameUseCase updateProductNameUseCase;
     private final UpdateProductStockUseCase updateProductStockUseCase;
 
-    public ProductController(AddProductUseCase addProductUseCase,
-                            DeleteProductUseCase deleteProductUseCase,
-                            UpdateProductNameUseCase updateProductNameUseCase,
-                            UpdateProductStockUseCase updateProductStockUseCase) {
-        this.addProductUseCase = addProductUseCase;
-        this.deleteProductUseCase = deleteProductUseCase;
-        this.updateProductNameUseCase = updateProductNameUseCase;
-        this.updateProductStockUseCase = updateProductStockUseCase;
-    }
 
     @PostMapping("/api/v1/branches/{branchId}/products")
     @ResponseStatus(HttpStatus.CREATED)

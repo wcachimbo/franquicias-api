@@ -5,24 +5,18 @@ import com.franquicias.domain.model.TopStockProduct;
 import com.franquicias.domain.port.BranchRepository;
 import com.franquicias.domain.port.FranchiseRepository;
 import com.franquicias.domain.port.ProductRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Component
+@RequiredArgsConstructor
 public class GetTopStockProductsUseCase {
 
     private final FranchiseRepository franchiseRepository;
     private final BranchRepository branchRepository;
     private final ProductRepository productRepository;
-
-    public GetTopStockProductsUseCase(FranchiseRepository franchiseRepository,
-                                      BranchRepository branchRepository,
-                                      ProductRepository productRepository) {
-        this.franchiseRepository = franchiseRepository;
-        this.branchRepository = branchRepository;
-        this.productRepository = productRepository;
-    }
 
     public Flux<TopStockProduct> execute(String franchiseId) {
         return franchiseRepository.findById(franchiseId)

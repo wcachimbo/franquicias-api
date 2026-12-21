@@ -14,6 +14,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -28,6 +29,7 @@ import reactor.core.publisher.Mono;
 
 @RestController
 @RequestMapping("/api/v1/franchises")
+@RequiredArgsConstructor
 @Tag(name = "Franquicias", description = "Operaciones sobre franquicias")
 public class FranchiseController {
 
@@ -35,13 +37,6 @@ public class FranchiseController {
     private final UpdateFranchiseNameUseCase updateFranchiseNameUseCase;
     private final GetTopStockProductsUseCase getTopStockProductsUseCase;
 
-    public FranchiseController(CreateFranchiseUseCase createFranchiseUseCase,
-                               UpdateFranchiseNameUseCase updateFranchiseNameUseCase,
-                               GetTopStockProductsUseCase getTopStockProductsUseCase) {
-        this.createFranchiseUseCase = createFranchiseUseCase;
-        this.updateFranchiseNameUseCase = updateFranchiseNameUseCase;
-        this.getTopStockProductsUseCase = getTopStockProductsUseCase;
-    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
