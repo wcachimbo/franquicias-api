@@ -7,6 +7,7 @@ import com.franquicias.application.usecase.AddProductUseCase;
 import com.franquicias.application.usecase.DeleteProductUseCase;
 import com.franquicias.application.usecase.UpdateProductNameUseCase;
 import com.franquicias.application.usecase.UpdateProductStockUseCase;
+import com.franquicias.domain.exception.MessageCode;
 import com.franquicias.domain.exception.ResourceNotFoundException;
 import com.franquicias.domain.model.Product;
 import org.junit.jupiter.api.Test;
@@ -57,7 +58,7 @@ class ProductControllerTest {
     @Test
     void addProductToUnknownBranchReturns404() {
         when(addProductUseCase.execute("b999", "Laptop", 10))
-                .thenReturn(Mono.error(new ResourceNotFoundException("Sucursal no encontrada: b999")));
+                .thenReturn(Mono.error(new ResourceNotFoundException(MessageCode.BRANCH_NOT_FOUND_BY_ID, "b999")));
 
         webTestClient.post()
                 .uri("/api/v1/branches/b999/products")
@@ -114,7 +115,7 @@ class ProductControllerTest {
     @Test
     void deleteUnknownProductReturns404() {
         when(deleteProductUseCase.execute("b1", "p999"))
-                .thenReturn(Mono.error(new ResourceNotFoundException("Producto no encontrado: p999")));
+                .thenReturn(Mono.error(new ResourceNotFoundException(MessageCode.PRODUCT_NOT_FOUND_BY_ID, "p999")));
 
         webTestClient.delete()
                 .uri("/api/v1/branches/b1/products/p999")
@@ -129,7 +130,7 @@ class ProductControllerTest {
     @Test
     void deleteProductFromUnknownBranchReturns404() {
         when(deleteProductUseCase.execute("b999", "p1"))
-                .thenReturn(Mono.error(new ResourceNotFoundException("Sucursal no encontrada: b999")));
+                .thenReturn(Mono.error(new ResourceNotFoundException(MessageCode.BRANCH_NOT_FOUND_BY_ID, "b999")));
 
         webTestClient.delete()
                 .uri("/api/v1/branches/b999/products/p1")
@@ -143,7 +144,7 @@ class ProductControllerTest {
     @Test
     void deleteProductThatBelongsToAnotherBranchReturns404() {
         when(deleteProductUseCase.execute("b1", "p1"))
-                .thenReturn(Mono.error(new ResourceNotFoundException("Producto no encontrado: p1")));
+                .thenReturn(Mono.error(new ResourceNotFoundException(MessageCode.PRODUCT_NOT_FOUND_BY_ID, "p1")));
 
         webTestClient.delete()
                 .uri("/api/v1/branches/b1/products/p1")
@@ -175,7 +176,7 @@ class ProductControllerTest {
     @Test
     void updateUnknownProductNameReturns404() {
         when(updateProductNameUseCase.execute("p999", "Laptop Pro"))
-                .thenReturn(Mono.error(new ResourceNotFoundException("Producto no encontrado: p999")));
+                .thenReturn(Mono.error(new ResourceNotFoundException(MessageCode.PRODUCT_NOT_FOUND_BY_ID, "p999")));
 
         webTestClient.patch()
                 .uri("/api/v1/products/p999")
@@ -252,7 +253,7 @@ class ProductControllerTest {
     @Test
     void updateStockOfUnknownProductReturns404() {
         when(updateProductStockUseCase.execute("p999", 25))
-                .thenReturn(Mono.error(new ResourceNotFoundException("Producto no encontrado: p999")));
+                .thenReturn(Mono.error(new ResourceNotFoundException(MessageCode.PRODUCT_NOT_FOUND_BY_ID, "p999")));
 
         webTestClient.patch()
                 .uri("/api/v1/products/p999/stock")

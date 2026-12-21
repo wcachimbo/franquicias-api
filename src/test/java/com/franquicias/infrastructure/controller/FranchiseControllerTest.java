@@ -6,6 +6,7 @@ import static org.mockito.Mockito.when;
 import com.franquicias.application.usecase.CreateFranchiseUseCase;
 import com.franquicias.application.usecase.GetTopStockProductsUseCase;
 import com.franquicias.application.usecase.UpdateFranchiseNameUseCase;
+import com.franquicias.domain.exception.MessageCode;
 import com.franquicias.domain.exception.ResourceNotFoundException;
 import com.franquicias.domain.model.Franchise;
 import org.junit.jupiter.api.Test;
@@ -83,7 +84,7 @@ class FranchiseControllerTest {
     @Test
     void updateUnknownFranchiseReturns404() {
         when(updateFranchiseNameUseCase.execute("f999", "Nuevo nombre"))
-                .thenReturn(Mono.error(new ResourceNotFoundException("Franquicia no encontrada")));
+                .thenReturn(Mono.error(new ResourceNotFoundException(MessageCode.FRANCHISE_NOT_FOUND)));
 
         webTestClient.patch()
                 .uri("/api/v1/franchises/f999")

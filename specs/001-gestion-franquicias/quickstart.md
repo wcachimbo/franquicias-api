@@ -19,8 +19,9 @@ La aplicación queda disponible en `http://localhost:8080` por defecto. La docum
 
 Variables de entorno:
 
+- `SPRING_PROFILES_ACTIVE`: perfil de configuración, `dev` por defecto; usa `prod` para producción.
 - `SERVER_PORT`: puerto de la aplicación, valor por defecto `8080`.
-- `SPRING_DATA_MONGODB_URI`: URI de MongoDB, valor por defecto `mongodb://mongo:27017/franquicias` en `docker-compose` y `mongodb://localhost:27017/franquicias` para ejecución local.
+- `SPRING_DATA_MONGODB_URI`: URI de MongoDB, valor por defecto `mongodb://mongo:27017/franquicias` en `docker-compose` y `mongodb://localhost:27017/franquicias` en `dev`; obligatoria en `prod`.
 
 ## Validación end-to-end
 

@@ -5,6 +5,7 @@ import static org.mockito.Mockito.when;
 import com.franquicias.application.usecase.CreateFranchiseUseCase;
 import com.franquicias.application.usecase.GetTopStockProductsUseCase;
 import com.franquicias.application.usecase.UpdateFranchiseNameUseCase;
+import com.franquicias.domain.exception.MessageCode;
 import com.franquicias.domain.exception.ResourceNotFoundException;
 import com.franquicias.domain.model.Branch;
 import com.franquicias.domain.model.Product;
@@ -70,7 +71,7 @@ class TopStockControllerTest {
     @Test
     void returns404WhenFranchiseDoesNotExist() {
         when(getTopStockProductsUseCase.execute("f999"))
-                .thenReturn(Flux.error(new ResourceNotFoundException("Franquicia no encontrada: f999")));
+                .thenReturn(Flux.error(new ResourceNotFoundException(MessageCode.FRANCHISE_NOT_FOUND_BY_ID, "f999")));
 
         webTestClient.get()
                 .uri("/api/v1/franchises/f999/top-stock-products")

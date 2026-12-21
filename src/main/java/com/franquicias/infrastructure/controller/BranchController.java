@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -22,17 +23,13 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
 @RestController
+@RequiredArgsConstructor
 @Tag(name = "Sucursales", description = "Operaciones sobre sucursales")
 public class BranchController {
 
     private final AddBranchUseCase addBranchUseCase;
     private final UpdateBranchNameUseCase updateBranchNameUseCase;
 
-    public BranchController(AddBranchUseCase addBranchUseCase,
-                            UpdateBranchNameUseCase updateBranchNameUseCase) {
-        this.addBranchUseCase = addBranchUseCase;
-        this.updateBranchNameUseCase = updateBranchNameUseCase;
-    }
 
     @PostMapping("/api/v1/franchises/{franchiseId}/branches")
     @ResponseStatus(HttpStatus.CREATED)
