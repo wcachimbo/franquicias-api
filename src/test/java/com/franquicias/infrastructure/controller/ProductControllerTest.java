@@ -1,13 +1,12 @@
 package com.franquicias.infrastructure.controller;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.franquicias.application.usecase.AddProductUseCase;
 import com.franquicias.application.usecase.DeleteProductUseCase;
 import com.franquicias.application.usecase.UpdateProductNameUseCase;
+import com.franquicias.application.usecase.UpdateProductStockUseCase;
 import com.franquicias.domain.exception.ResourceNotFoundException;
 import com.franquicias.domain.model.Product;
 import org.junit.jupiter.api.Test;
@@ -32,6 +31,9 @@ class ProductControllerTest {
 
     @MockBean
     private UpdateProductNameUseCase updateProductNameUseCase;
+
+    @MockBean
+    private UpdateProductStockUseCase updateProductStockUseCase;
 
     @Test
     void addProductReturns201WithIdNameStockAndBranchId() {
@@ -199,5 +201,68 @@ class ProductControllerTest {
                 .jsonPath("$.status").isEqualTo(400);
 
         verifyNoInteractions(updateProductNameUseCase);
+    }
+
+    @Test
+    void updateProductStockReturns200PreservingNameAndBranch() {
+        when(updateProductStockUseCase.execute("p1", 25))
+                .thenReturn(Mono.just(new Product("p1", "Laptop", 25, "b1")));
+
+        webTestClient.patch()
+                .uri("/api/v1/products/p1/stock")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue("{\"stock\":25}")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$.id").isEqualTo("p1")
+                .jsonPath("$.name").isEqualTo("Laptop")
+                .jsonPath("$.stock").isEqualTo(25)
+                .jsonPath("$.branchId").isEqualTo("b1");
+    }
+
+    @Test
+    void updateProductStockWithNegativeValueReturns400() {
+        webTestClient.patch()
+                .uri("/api/v1/products/p1/stock")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue("{\"stock\":-1}")
+                .exchange()
+                .expectStatus().isBadRequest()
+                .expectBody()
+                .jsonPath("$.status").isEqualTo(400);
+
+        verifyNoInteractions(updateProductStockUseCase);
+    }
+
+    @Test
+    void updateProductStockWithMissingValueReturns400() {
+        webTestClient.patch()
+                .uri("/api/v1/products/p1/stock")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue("{}")
+                .exchange()
+                .expectStatus().isBadRequest()
+                .expectBody()
+                .jsonPath("$.status").isEqualTo(400);
+
+        verifyNoInteractions(updateProductStockUseCase);
+    }
+
+    @Test
+    void updateStockOfUnknownProductReturns404() {
+        when(updateProductStockUseCase.execute("p999", 25))
+                .thenReturn(Mono.error(new ResourceNotFoundException("Producto no encontrado: p999")));
+
+        webTestClient.patch()
+                .uri("/api/v1/products/p999/stock")
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue("{\"stock\":25}")
+                .exchange()
+                .expectStatus().isNotFound()
+                .expectBody()
+                .jsonPath("$.status").isEqualTo(404)
+                .jsonPath("$.message").isEqualTo("Producto no encontrado: p999")
+                .jsonPath("$.path").isEqualTo("/api/v1/products/p999/stock");
     }
 }
