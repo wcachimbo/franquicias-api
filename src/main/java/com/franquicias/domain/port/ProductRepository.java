@@ -13,4 +13,6 @@ public interface ProductRepository {
     Mono<Void> deleteById(String id);
 
     Flux<Product> findByBranchId(String branchId);
+
+    Mono<Product> findTopByBranchIdOrderByStockDescNameAsc(String branchId);
 }

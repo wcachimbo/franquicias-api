@@ -4,6 +4,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.franquicias.application.usecase.CreateFranchiseUseCase;
+import com.franquicias.application.usecase.GetTopStockProductsUseCase;
 import com.franquicias.application.usecase.UpdateFranchiseNameUseCase;
 import com.franquicias.domain.exception.ResourceNotFoundException;
 import com.franquicias.domain.model.Franchise;
@@ -26,6 +27,9 @@ class FranchiseControllerTest {
 
     @MockBean
     private UpdateFranchiseNameUseCase updateFranchiseNameUseCase;
+
+    @MockBean
+    private GetTopStockProductsUseCase getTopStockProductsUseCase;
 
     @Test
     void createFranchiseReturns201WithIdAndName() {

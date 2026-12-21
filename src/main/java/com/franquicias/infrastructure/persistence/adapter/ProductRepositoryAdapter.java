@@ -39,4 +39,10 @@ public class ProductRepositoryAdapter implements ProductRepository {
         return repository.findByBranchId(branchId)
                 .map(ProductDocument::toDomain);
     }
+
+    @Override
+    public Mono<Product> findTopByBranchIdOrderByStockDescNameAsc(String branchId) {
+        return repository.findTopByBranchIdOrderByStockDescNameAsc(branchId)
+                .map(ProductDocument::toDomain);
+    }
 }
