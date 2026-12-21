@@ -6,9 +6,11 @@ import com.franquicias.domain.model.Branch;
 import com.franquicias.domain.port.BranchRepository;
 import com.franquicias.domain.port.FranchiseRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class AddBranchUseCase {
@@ -18,6 +20,9 @@ public class AddBranchUseCase {
 
 
     public Mono<Branch> execute(String franchiseId, String name) {
+
+        log.info("Iniciando creación de sucursal con nombre: {} para la franquicia con ID: {}", name, franchiseId);
+
         return franchiseRepository.findById(franchiseId)
                 .switchIfEmpty(Mono.error(new ResourceNotFoundException(
                         MessageCode.FRANCHISE_NOT_FOUND_BY_ID, franchiseId)))

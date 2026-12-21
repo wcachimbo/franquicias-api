@@ -16,6 +16,7 @@ public class CreateFranchiseUseCase {
 
     public Mono<Franchise> execute(String name) {
         log.info("Iniciando creación de franquicia con nombre: {}", name);
+
         return Mono.fromSupplier(() -> new Franchise(null, name))
                 .flatMap(repository::save);
     }

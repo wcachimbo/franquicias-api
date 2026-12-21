@@ -5,9 +5,11 @@ import com.franquicias.domain.exception.ResourceNotFoundException;
 import com.franquicias.domain.model.Product;
 import com.franquicias.domain.port.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class UpdateProductStockUseCase {
@@ -16,6 +18,9 @@ public class UpdateProductStockUseCase {
 
 
     public Mono<Product> execute(String productId, int stock) {
+
+        log.info("Iniciando actualización del stock del producto con ID: {} a: {}", productId, stock);
+
         return repository.findById(productId)
                 .switchIfEmpty(Mono.error(new ResourceNotFoundException(
                         MessageCode.PRODUCT_NOT_FOUND_BY_ID, productId)))
